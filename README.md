@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Campus Lost and Found Portal
 
 Full-stack web app for reporting lost/found items, searching, claiming and tracking recovery.
@@ -67,3 +68,6 @@ lostfound/
   uploads/  (item images)
   postman/  (Postman collection)
 ```
+=======
+# lost-and-found-web
+>>>>>>> fa8fdf4d8b0280b80ed0c2251eedabbdb832784e
