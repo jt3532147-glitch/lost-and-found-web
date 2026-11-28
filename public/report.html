@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Item</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+  <form class="box" id="form">
+    <h2>Report Lost / Found Item</h2>
+    <label for="type">Type</label>
+    <select id="type" name="type" required><option value="lost">I lost something</option><option value="found">I found something</option></select>
+    <label for="title">Item name</label><input id="title" name="title" maxlength="100" required>
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <option>Electronics</option><option>Books</option><option>Accessories</option>
+      <option>Keys</option><option>Clothing</option><option>Bottle</option><option>Other</option>
+    </select>
+    <label for="description">Description</label><textarea id="description" name="description" rows="3" maxlength="1000" required></textarea>
+    <label for="location">Location</label><input id="location" name="location" maxlength="100" required>
+    <label for="date">Date</label><input type="date" id="date" name="date" required>
+    <label for="image">Image (optional, max 2MB)</label><input type="file" id="image" name="image" accept="image/*">
+    <br><br><button class="btn" type="submit">Submit</button>
+    <p class="msg" id="msg"></p>
+  </form>
+</main>
+<script type="module">
+import { api, requireLogin } from './app.js';
+if (requireLogin()) {
+  const dateInput = document.getElementById('date');
+  dateInput.max = new Date().toISOString().split('T')[0];
+  document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const file = document.getElementById('image').files[0];
+    if (file && file.size > 2 * 1024 * 1024) {
+      document.getElementById('msg').textContent = 'Image must be 2MB or smaller';
+      return;
+    }
+    try {
+      await api('/items', 'POST', new FormData(e.target), true);
+      location.href = '/dashboard.html';
+    } catch (err) { document.getElementById('msg').textContent = err.message; }
+  });
+}
+</script>
+</body>
+</html>

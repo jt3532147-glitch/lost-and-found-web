@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+  <h1>Admin Dashboard</h1>
+  <div class="stats" id="stats"></div>
+  <h2>All Listings</h2>
+  <div class="table-wrap"><table id="items"></table></div>
+  <h2>All Claims</h2>
+  <div class="table-wrap"><table id="claims"></table></div>
+</main>
+<script type="module">
+import { api, requireLogin, getUser, esc } from './app.js';
+
+async function load() {
+  const s = await api('/admin/stats');
+  document.getElementById('stats').innerHTML = Object.entries({
+    Users: s.users, 'Total items': s.items, Lost: s.lost, Found: s.found,
+    'Claimed items': s.claimedItems, 'Pending claims': s.pendingClaims,
+  }).map(([k, v]) => '<div><b>' + v + '</b>' + k + '</div>').join('');
+
+  const items = await api('/items');
+  document.getElementById('items').innerHTML =
+    '<tr><th>Title</th><th>Type</th><th>Posted by</th><th>Status</th><th>Action</th></tr>' +
+    (items.map((i) => `<tr><td>${esc(i.title)}</td><td><span class="tag ${esc(i.type)}">${esc(i.type)}</span></td><td>${esc(i.owner ? i.owner.name : '-')}</td>
+      <td><select data-status-for="${esc(i._id)}" aria-label="Item status">
+        <option ${i.status === 'open' ? 'selected' : ''}>open</option><option ${i.status === 'claimed' ? 'selected' : ''}>claimed</option></select></td>
+      <td><button class="btn red" data-del="${esc(i._id)}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5">No items</td></tr>');
+
+  const claims = await api('/admin/claims');
+  document.getElementById('claims').innerHTML =
+    '<tr><th>Item</th><th>Claimant</th><th>Message</th><th>Status</th><th>Action</th></tr>' +
+    (claims.map((c) => `<tr><td>${esc(c.item ? c.item.title : 'deleted')}</td><td>${esc(c.claimant ? c.claimant.name : '-')}</td>
+      <td>${esc(c.message)}</td><td><span class="tag ${esc(c.status)}">${esc(c.status)}</span></td>
+      <td>${c.status === 'pending' ? '<button class="btn green" data-claim="' + esc(c._id) + '" data-status="approved">Approve</button> <button class="btn red" data-claim="' + esc(c._id) + '" data-status="rejected">Reject</button>' : '-'}</td></tr>`).join('') || '<tr><td colspan="5">No claims</td></tr>');
+}
+
+const main = document.querySelector('main');
+main.addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  try {
+    if (b.dataset.del) {
+      if (!confirm('Delete this item and its claims?')) return;
+      await api('/items/' + b.dataset.del, 'DELETE');
+    } else if (b.dataset.claim) {
+      await api('/claims/' + b.dataset.claim, 'PUT', { status: b.dataset.status });
+    } else return;
+    await load();
+  } catch (err) { alert(err.message); }
+});
+main.addEventListener('change', async (e) => {
+  const sel = e.target.closest('select[data-status-for]');
+  if (!sel) return;
+  try { await api('/items/' + sel.dataset.statusFor, 'PUT', { status: sel.value }); await load(); }
+  catch (err) { alert(err.message); }
+});
+
+if (requireLogin()) {
+  const u = getUser();
+  if (!u || u.role !== 'admin') location.href = '/';
+  else load().catch((e) => alert(e.message));
+}
+</script>
+</body>
+</html>

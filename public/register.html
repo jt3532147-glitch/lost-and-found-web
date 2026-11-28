@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+  <form class="box" id="form">
+    <h2>Create Account</h2>
+    <label for="name">Name</label><input id="name" required>
+    <label for="email">Email</label><input type="email" id="email" required>
+    <label for="password">Password (min 6 characters)</label><input type="password" id="password" minlength="6" required>
+    <br><br><button class="btn" type="submit">Register</button>
+    <p class="msg" id="msg"></p>
+    <p>Already have an account? <a href="/login.html">Login</a></p>
+  </form>
+</main>
+<script type="module">
+import { api } from './app.js';
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const data = await api('/auth/register', 'POST', {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+    });
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    location.href = '/dashboard.html';
+  } catch (err) { document.getElementById('msg').textContent = err.message; }
+});
+</script>
+</body>
+</html>

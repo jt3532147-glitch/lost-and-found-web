@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+nav { background: #1e3a5f; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+nav a, nav button { color: #fff; text-decoration: none; background: none; border: none; font-size: 15px; cursor: pointer; font-family: inherit; }
+nav .brand { font-weight: bold; font-size: 18px; margin-right: auto; }
+nav .hello { color: #fff; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+h1, h2 { color: #1e3a5f; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+input, select, textarea { padding: 8px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; font-family: inherit; }
+textarea { width: 100%; }
+button.btn { background: #1e3a5f; color: #fff; border: none; padding: 9px 14px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+button.btn:hover { opacity: .9; }
+button.red { background: #c0392b; }
+button.green { background: #27ae60; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
+.card { background: #fff; padding: 14px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.card img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 10px; color: #fff; font-size: 12px; }
+.lost { background: #c0392b; } .found { background: #27ae60; }
+.pending { background: #e67e22; } .approved { background: #27ae60; } .rejected { background: #7f8c8d; }
+.open { background: #2980b9; } .claimed { background: #7f8c8d; }
+form.box { background: #fff; padding: 20px; max-width: 450px; margin: auto; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+form.box label { display: block; margin-top: 10px; font-size: 14px; }
+form.box input, form.box select { width: 100%; }
+.msg { margin-top: 10px; color: #c0392b; }
+table { width: 100%; background: #fff; border-collapse: collapse; margin-bottom: 20px; }
+th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; font-size: 14px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.stats div { background: #fff; padding: 15px 22px; border-radius: 6px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.stats b { display: block; font-size: 26px; color: #1e3a5f; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 600px) { nav { gap: 10px; } .filters input, .filters select, .filters button { flex: 1 1 100%; } }
